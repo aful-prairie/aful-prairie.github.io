@@ -39,6 +39,9 @@ collections:
     label_singular: Document
     description: "Procès-verbaux d'AG, lettres d'information, demandes de travaux… Chaque document a un titre, une date, un type et un ou plusieurs PDF."
     folder: src/documents
+    # Les PDF ajoutés vont dans le dossier de l'année du document (ex. src/fichiers/2027/)
+    media_folder: "/src/fichiers/{{year}}"
+    public_folder: "/fichiers/{{year}}"
     create: true
     delete: true
     slug: "{{slug}}"
@@ -62,7 +65,7 @@ collections:
         date_format: "DD/MM/YYYY"
         time_format: false
         picker_utc: true
-        hint: "Pour un PV : la date de l'assemblée. Sert à ranger le document par année."
+        hint: "Pour un PV : la date de l'assemblée. Sert à ranger le document et ses PDF par année : renseignez-la avant d'ajouter les fichiers."
       - label: Type
         name: categorie
         widget: select
@@ -84,7 +87,7 @@ collections:
         label_singular: fichier
         fields:
           - { label: "Nom affiché", name: titre, widget: string, hint: "Exemple : PV de l'AG du 04/09/2027" }
-          - { label: "Fichier", name: fichier, widget: file, choose_url: false }
+          - { label: "Fichier", name: fichier, widget: file, choose_url: false, hint: "Rangé automatiquement dans le dossier de l'année du document." }
       - label: Texte (facultatif)
         name: body
         widget: markdown
