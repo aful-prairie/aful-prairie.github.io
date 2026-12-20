@@ -1,0 +1,13 @@
+name = "aful-admin-relais"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Pages autorisées à recevoir le jeton de connexion (séparées par des virgules)
+ALLOWED_ORIGINS = "https://aful-prairie.github.io"
+# Identifiant public de l'application GitHub (OAuth App de l'organisation aful-prairie)
+GITHUB_CLIENT_ID = "A-RENSEIGNER"
+
+# Secret à définir hors du code :
+#   npx wrangler secret put GITHUB_CLIENT_SECRET
