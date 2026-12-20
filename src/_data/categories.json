@@ -1,0 +1,8 @@
+{
+  "pv-ag": { "nom": "PV d'assemblée générale", "court": "PV d'AG", "groupe": "ag" },
+  "lettre": { "nom": "Lettre d'information", "court": "Lettre d'info", "groupe": "lettre" },
+  "travaux": { "nom": "Demande de travaux", "court": "Travaux", "groupe": "travaux" },
+  "retrocession": { "nom": "Rétrocession à la commune", "court": "Rétrocession", "groupe": "reference" },
+  "conformite": { "nom": "Certificat de conformité", "court": "Conformité", "groupe": "reference" },
+  "cahier-des-charges": { "nom": "Cahier des charges", "court": "Cahier des charges", "groupe": "reference" }
+}

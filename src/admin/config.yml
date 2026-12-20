@@ -1,0 +1,124 @@
+# Espace d'administration du site (Decap CMS)
+#
+# En local (http://localhost:8080/admin/) : `npm run site` + `npm run admin`,
+#   l'admin écrit directement dans les fichiers (local_backend), sans connexion.
+# En ligne (https://aful-prairie.github.io/admin/) : connexion avec un compte GitHub
+#   qui a le droit d'écrire dans le dépôt, via le relais de connexion Cloudflare.
+#
+# À adapter au déploiement si les noms changent :
+#   - repo     : <organisation>/<organisation>.github.io
+#   - base_url : adresse du relais de connexion (Cloudflare Worker)
+#   - site_url / display_url : adresse publique du site
+
+locale: fr
+local_backend: true
+
+backend:
+  name: github
+  repo: aful-prairie/aful-prairie.github.io
+  branch: main
+  base_url: https://RELAIS-A-INSTALLER.workers.dev
+  auth_endpoint: auth
+  commit_messages:
+    create: "Ajout : {{slug}}"
+    update: "Modification : {{slug}}"
+    delete: "Suppression : {{slug}}"
+    uploadMedia: "Fichier ajouté : {{path}}"
+    deleteMedia: "Fichier supprimé : {{path}}"
+
+media_folder: src/fichiers/ajouts
+public_folder: /fichiers/ajouts
+
+site_url: https://aful-prairie.github.io
+display_url: https://aful-prairie.github.io
+logo_url: /images/logo-admin.svg
+
+collections:
+  - name: documents
+    label: Documents
+    label_singular: Document
+    description: "Procès-verbaux d'AG, lettres d'information, demandes de travaux… Chaque document a un titre, une date, un type et un ou plusieurs PDF."
+    folder: src/documents
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    sortable_fields: ["date", "title"]
+    view_filters:
+      - { label: "PV d'AG", field: categorie, pattern: "pv-ag" }
+      - { label: "Lettres d'info", field: categorie, pattern: "lettre" }
+      - { label: "Travaux", field: categorie, pattern: "travaux" }
+    summary: "{{title}} ({{date | date('DD/MM/YYYY')}})"
+    fields:
+      - label: Titre
+        name: title
+        widget: string
+        hint: "Exemple : Procès-verbal de l'AG du 04/09/2027"
+      - label: Date du document
+        name: date
+        widget: datetime
+        format: "YYYY-MM-DD"
+        date_format: "DD/MM/YYYY"
+        time_format: false
+        picker_utc: true
+        hint: "Pour un PV : la date de l'assemblée. Sert à ranger le document par année."
+      - label: Type
+        name: categorie
+        widget: select
+        default: pv-ag
+        options:
+          - { label: "PV d'assemblée générale", value: "pv-ag" }
+          - { label: "Lettre d'information", value: "lettre" }
+          - { label: "Demande de travaux", value: "travaux" }
+          - { label: "Cahier des charges", value: "cahier-des-charges" }
+          - { label: "Rétrocession à la commune", value: "retrocession" }
+          - { label: "Certificat de conformité", value: "conformite" }
+      - label: Fichiers PDF
+        name: fichiers
+        widget: list
+        required: false
+        allow_add: true
+        collapsed: false
+        summary: "{{fields.titre}}"
+        label_singular: fichier
+        fields:
+          - { label: "Nom affiché", name: titre, widget: string, hint: "Exemple : PV de l'AG du 04/09/2027" }
+          - { label: "Fichier", name: fichier, widget: file, choose_url: false }
+      - label: Texte (facultatif)
+        name: body
+        widget: markdown
+        required: false
+        buttons: [bold, italic, link, bulleted-list, numbered-list]
+        editor_components: []
+        hint: "Quelques lignes d'explication si besoin. Laissez vide si le PDF suffit."
+      - { name: publie, widget: hidden, required: false }
+      - { name: ancienne_adresse, widget: hidden, required: false }
+
+  - name: reglages
+    label: L'association
+    editor:
+      preview: false
+    files:
+      - name: association
+        label: Présentation et bureau
+        file: src/_data/association.json
+        format: json
+        fields:
+          - { label: "Nom", name: nom, widget: string }
+          - { label: "Nom complet", name: nom_long, widget: string }
+          - { label: "Commune", name: commune, widget: string }
+          - { label: "Adresse du siège (mentions légales)", name: siege, widget: string, required: false }
+          - { label: "Directeur de la publication (mentions légales)", name: directeur_publication, widget: string, required: false, hint: "En général le président de l'association." }
+          - { label: "Présentation", name: presentation, widget: text }
+          - { label: "Année de la composition du bureau", name: bureau_annee, widget: string }
+          - label: Membres du bureau
+            name: bureau
+            widget: list
+            summary: "{{fields.role}} : {{fields.nom}}"
+            fields:
+              - { label: "Rôle", name: role, widget: string }
+              - { label: "Nom", name: nom, widget: string }
+              - { label: "Adresse", name: adresse, widget: string, required: false }
+              - { label: "Téléphone", name: telephone, widget: string, required: false }
+          - { label: "E-mail de contact", name: email, widget: string, required: false }

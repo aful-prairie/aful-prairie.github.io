@@ -1,0 +1,24 @@
+{
+  "nom": "AFUL La Résidence de la Prairie",
+  "nom_long": "Association foncière urbaine libre de la Résidence de la Prairie",
+  "commune": "Chevannes (Essonne)",
+  "siege": "",
+  "presentation": "L'AFUL réunit les propriétaires du lotissement de la Résidence de la Prairie, rue de la Prairie et rue de la Croix de Sens. Elle veille au respect du cahier des charges, suit les demandes de travaux et organise chaque année l'assemblée générale de début septembre.",
+  "bureau_annee": "2009",
+  "bureau": [
+    {
+      "role": "Président",
+      "nom": "Joël Thomas",
+      "adresse": "14 rue de la Croix de Sens",
+      "telephone": "01 64 98 05 11"
+    },
+    {
+      "role": "Secrétaire",
+      "nom": "Sébastien Poisson",
+      "adresse": "30 rue de la Prairie",
+      "telephone": "01 64 99 63 44"
+    }
+  ],
+  "email": "",
+  "directeur_publication": ""
+}

@@ -1,0 +1,49 @@
+---
+layout: base.njk
+title: L'association
+permalink: /association/
+bodyClass: page-association
+---
+<article class="asso">
+  <h1>L'association</h1>
+  <p class="asso__intro">{{ association.presentation }}</p>
+
+  <figure class="asso__photo">
+    <img src="/images/residence-2009.jpg" width="652" height="166" alt="Une rue de la Résidence de la Prairie (2009)" loading="lazy">
+    <figcaption>La résidence en 2009.</figcaption>
+  </figure>
+
+  <section aria-labelledby="titre-bureau">
+    <h2 id="titre-bureau">Le bureau</h2>
+    <p class="asso__note">Composition connue en {{ association.bureau_annee }}.</p>
+    <ul class="bureau">
+      {%- for m in association.bureau %}
+      <li class="membre">
+        <span class="membre__role">{{ m.role }}</span>
+        <strong class="membre__nom">{{ m.nom }}</strong>
+        {%- if m.adresse %}<span>{{ m.adresse }}</span>{% endif %}
+        {%- if m.telephone %}<a href="tel:{{ m.telephone | replace(' ', '') }}">{{ m.telephone }}</a>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- if association.email %}
+    <p>Écrire à l'association : <a href="mailto:{{ association.email }}">{{ association.email }}</a></p>
+    {%- endif %}
+  </section>
+
+  <section aria-labelledby="titre-messages">
+    <h2 id="titre-messages">Messages des résidents, 2008 à 2011</h2>
+    <p class="asso__note">Échanges publiés sur l'ancien blog, conservés en archive. Il n'est plus possible d'y répondre.</p>
+    <details class="messages">
+      <summary>Afficher les {{ commentaires.length }} messages</summary>
+      <ol class="messages__liste">
+        {%- for c in commentaires %}
+        <li class="message{% if c.auteur == 'aful' %} message--aful{% endif %}">
+          <p class="message__entete"><strong>{{ "L'AFUL" if c.auteur == 'aful' else c.auteur }}</strong>, le {{ c.date | replace(",", "") }}</p>
+          <div class="message__texte"><p>{{ c.texte | escape | replace("\n\n", "</p><p>") | replace("\n", "<br>") | safe }}</p></div>
+        </li>
+        {%- endfor %}
+      </ol>
+    </details>
+  </section>
+</article>

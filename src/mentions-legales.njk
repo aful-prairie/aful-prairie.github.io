@@ -1,0 +1,36 @@
+---
+layout: base.njk
+title: Mentions légales
+permalink: /mentions-legales/
+bodyClass: page-legal
+---
+{%- macro valeur(v) -%}
+  {%- if v %}{{ v }}{% else %}<mark class="a-completer">à compléter</mark>{% endif -%}
+{%- endmacro -%}
+<article class="asso legal">
+  <h1>Mentions légales</h1>
+
+  <h2>Éditeur du site</h2>
+  <p>
+    {{ association.nom_long }}<br>
+    Siège : {{ valeur(association.siege) }}<br>
+    {%- if association.email %}Contact : <a href="mailto:{{ association.email }}">{{ association.email }}</a>{% else %}Contact : {{ valeur("") }}{% endif %}
+  </p>
+
+  <h2>Directeur de la publication</h2>
+  <p>{{ valeur(association.directeur_publication) }}</p>
+
+  <h2>Hébergeur</h2>
+  <p>
+    GitHub, Inc. (service GitHub Pages)<br>
+    88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br>
+    <a href="https://github.com">github.com</a>
+  </p>
+
+  <h2>Données personnelles</h2>
+  <p>Ce site ne dépose aucun cookie et ne mesure pas l'audience. Il ne collecte aucune donnée sur ses visiteurs.</p>
+  <p>Certains documents publiés (procès-verbaux, demandes de travaux, messages archivés) mentionnent des noms et adresses de résidents. Toute personne concernée peut demander la rectification ou le retrait de ces informations en contactant l'association.</p>
+
+  <h2>Documents</h2>
+  <p>Les documents sont publiés par l'association pour l'information des propriétaires du lotissement. Les documents publiés de 2006 à 2026 proviennent de l'ancien blog aful.unblog.fr.</p>
+</article>

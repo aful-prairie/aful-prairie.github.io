@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" role="img" aria-label="AFUL Résidence de la Prairie">
+  <path d="M20 58 70 12l50 46" fill="none" stroke="#a94a34" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M38 56v34h64V56" fill="#2f5d3a"/>
+  <text x="140" y="52" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="34" font-weight="800" fill="#22452b">AFUL</text>
+  <text x="140" y="86" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="600" fill="#18261e">Résidence de la Prairie</text>
+</svg>

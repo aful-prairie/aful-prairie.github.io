@@ -1,0 +1,48 @@
+---
+layout: base.njk
+bodyClass: page-document
+---
+{%- set cat = categories[categorie] -%}
+{%- set memes = collections.documents | parCategorie(categorie) -%}
+{%- set precedent = null -%}{%- set suivant = null -%}
+{%- for d in memes -%}
+  {%- if d.url == page.url -%}
+    {%- set suivant = memes[loop.index0 - 1] if loop.index0 > 0 else null -%}
+    {%- set precedent = memes[loop.index0 + 1] if loop.index0 + 1 < memes.length else null -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<article class="fiche">
+  <p class="fiche__retour"><a href="/#registre">Tous les documents</a></p>
+  <p class="fiche__cat"><span class="doc__cat cat-{{ cat.groupe }}">{{ cat.nom }}</span></p>
+  <h1 class="fiche__titre">{{ title }}</h1>
+  <p class="fiche__date"><time datetime="{{ page.date | dateIso }}">{{ page.date | dateLongue }}</time></p>
+
+  {%- if fichiers and fichiers.length %}
+  <ul class="fiche__fichiers">
+    {%- for f in fichiers %}
+    <li>
+      <a class="bouton{% if not loop.first %} bouton--secondaire{% endif %}" href="{{ f.fichier }}">{{ f.titre }} <span class="bouton__info">PDF, {{ f.fichier | taille }}</span></a>
+      <a class="lien-discret" href="{{ f.fichier }}" download>Télécharger</a>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+
+  {%- if content | trim %}
+  <div class="fiche__texte">{{ content | safe }}</div>
+  {%- endif %}
+
+  {%- if fichiers and fichiers.length %}
+  <object class="fiche__apercu" data="{{ fichiers[0].fichier }}#view=FitH" type="application/pdf" aria-label="Aperçu : {{ fichiers[0].titre }}">
+    <p>L'aperçu n'est pas disponible sur cet appareil. <a href="{{ fichiers[0].fichier }}">Ouvrez le PDF</a>.</p>
+  </object>
+  {%- endif %}
+
+  {%- if precedent or suivant %}
+  <nav class="fiche__voisins" aria-label="Autres documents du même type">
+    {%- if precedent %}<a class="voisin voisin--avant" href="{{ precedent.url }}"><span class="voisin__sens">Précédent</span>{{ precedent.data.title }}</a>{% endif %}
+    {%- if suivant %}<a class="voisin voisin--apres" href="{{ suivant.url }}"><span class="voisin__sens">Suivant</span>{{ suivant.data.title }}</a>{% endif %}
+  </nav>
+  {%- endif %}
+</article>

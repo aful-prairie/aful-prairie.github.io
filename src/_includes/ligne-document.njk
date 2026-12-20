@@ -1,0 +1,12 @@
+{%- set cat = categories[doc.data.categorie] -%}
+{%- set premier = doc.data.fichiers[0] if doc.data.fichiers and doc.data.fichiers.length else null -%}
+<li class="doc" data-groupe="{{ cat.groupe }}" data-texte="{{ doc | texteRecherche }}">
+  <span class="doc__cat cat-{{ cat.groupe }}">{{ cat.court }}</span>
+  <a class="doc__titre" href="{{ doc.url }}">{{ doc.data.title }}</a>
+  <time class="doc__date" datetime="{{ doc.date | dateIso }}">{{ doc.date | dateLongue }}</time>
+  {%- if premier %}
+  <a class="doc__pdf" href="{{ premier.fichier }}" aria-label="Ouvrir le PDF : {{ doc.data.title }}">PDF<span class="doc__taille">{{ premier.fichier | taille }}</span></a>
+  {%- else %}
+  <span class="doc__pdf doc__pdf--vide">Texte</span>
+  {%- endif %}
+</li>

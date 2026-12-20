@@ -1,0 +1,89 @@
+---
+layout: base.njk
+title: Accueil
+bodyClass: page-accueil
+scripts: ["/js/registre.js"]
+---
+{%- set pvs = collections.documents | parCategorie("pv-ag") -%}
+{%- set lettres = collections.documents | parCategorie("lettre") -%}
+{%- set references = collections.documents | parGroupe("reference", categories) -%}
+{%- set dernierPv = pvs[0] -%}
+{%- set derniereLettre = lettres[0] -%}
+
+<section class="ciel" aria-labelledby="titre-site">
+  <div class="ciel__texte">
+    <h1 id="titre-site">Résidence de la Prairie</h1>
+    <p class="ciel__intro">Les documents de l'AFUL du lotissement, à Chevannes : procès-verbaux d'assemblée générale, lettres d'information, cahier des charges.</p>
+  </div>
+  <img class="ciel__photo" src="/images/residence-2008.jpg" width="1600" height="463" alt="Les maisons de la Résidence de la Prairie, vues depuis les jardins (2008)">
+</section>
+
+<section class="une" aria-label="Documents principaux">
+  {%- if dernierPv %}
+  <article class="une__pv">
+    <h2 class="une__titre">Dernière assemblée générale</h2>
+    <p class="une__date">{{ dernierPv.date | dateLongue }}</p>
+    <p class="une__actions">
+      {%- if dernierPv.data.fichiers[0] %}
+      <a class="bouton" href="{{ dernierPv.data.fichiers[0].fichier }}">Lire le procès-verbal <span class="bouton__info">PDF, {{ dernierPv.data.fichiers[0].fichier | taille }}</span></a>
+      {%- endif %}
+      <a class="lien-discret" href="{{ dernierPv.url }}">Fiche du document</a>
+    </p>
+  </article>
+  {%- endif %}
+
+  {%- if derniereLettre %}
+  <article class="une__lettre">
+    <h2 class="une__titre">Dernière lettre d'information</h2>
+    <p class="une__date">{{ derniereLettre.date | dateLongue }}</p>
+    <p class="une__actions">
+      {%- if derniereLettre.data.fichiers[0] %}
+      <a class="bouton bouton--secondaire" href="{{ derniereLettre.data.fichiers[0].fichier }}">Lire la lettre <span class="bouton__info">PDF, {{ derniereLettre.data.fichiers[0].fichier | taille }}</span></a>
+      {%- endif %}
+    </p>
+  </article>
+  {%- endif %}
+
+  <article class="une__reference">
+    <h2 class="une__titre">Textes de référence</h2>
+    <ul class="reference">
+      {%- for doc in references %}
+        <li><a href="{{ doc.url }}">{{ doc.data.title }}</a> <span class="reference__meta">{{ doc.date | annee }}, {{ doc.data.fichiers.length }} PDF</span></li>
+      {%- endfor %}
+    </ul>
+  </article>
+</section>
+
+<section class="registre" id="registre" aria-labelledby="titre-registre">
+  <div class="registre__tete">
+    <h2 id="titre-registre">Tous les documents</h2>
+    <p class="registre__compte"><span data-compte>{{ collections.documents.length }}</span> documents, de 2006 à aujourd'hui</p>
+  </div>
+
+  <form class="filtres" role="search" onsubmit="return false">
+    <label class="recherche">
+      <span class="visuellement-cache">Rechercher un document</span>
+      <input type="search" name="q" placeholder="Rechercher : volets, voirie, 2019…" autocomplete="off" data-recherche>
+    </label>
+    <div class="puces" role="group" aria-label="Filtrer par type">
+      <button type="button" class="puce" aria-pressed="true" data-filtre="tout">Tout</button>
+      <button type="button" class="puce cat-ag" aria-pressed="false" data-filtre="ag">PV d'AG</button>
+      <button type="button" class="puce cat-lettre" aria-pressed="false" data-filtre="lettre">Lettres d'info</button>
+      <button type="button" class="puce cat-travaux" aria-pressed="false" data-filtre="travaux">Travaux</button>
+      <button type="button" class="puce cat-reference" aria-pressed="false" data-filtre="reference">Référence</button>
+    </div>
+  </form>
+
+  <p class="registre__vide" data-vide hidden>Aucun document ne correspond. Essayez un autre mot, ou choisissez « Tout ».</p>
+
+  {%- for groupe in collections.parAnnee %}
+  <section class="annee" data-annee aria-labelledby="annee-{{ groupe.annee }}">
+    <h3 class="annee__chiffre" id="annee-{{ groupe.annee }}">{{ groupe.annee }}</h3>
+    <ul class="annee__liste">
+      {%- for doc in groupe.documents %}
+        {%- include "ligne-document.njk" %}
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+</section>

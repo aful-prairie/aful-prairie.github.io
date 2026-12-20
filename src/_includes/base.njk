@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title and page.url != "/" %}{{ title }} – {% endif %}{{ association.nom }}</title>
+  <meta name="description" content="{{ description or association.presentation }}">
+  <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 16 16 5l12 11v12H4z' fill='%232f5d3a'/><path d='M2 17 16 4l14 13' fill='none' stroke='%23b5523b' stroke-width='3'/></svg>">
+</head>
+<body class="{{ bodyClass }}">
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <header class="entete">
+    <a class="marque" href="/">
+      <svg class="marque__toit" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 22 20 4l18 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>
+      <span class="marque__texte"><span class="marque__sigle">AFUL</span> Résidence de la Prairie</span>
+    </a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="/#registre" {% if page.url.startsWith("/documents") %}aria-current="page"{% endif %}>Documents</a>
+      <a href="/association/" {% if page.url == "/association/" %}aria-current="page"{% endif %}>L'association</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    {{ content | safe }}
+  </main>
+
+  <footer class="pied">
+    <p><strong>{{ association.nom_long }}</strong><br>{{ association.commune }}</p>
+    <p>Archives en ligne depuis 2006, reprises de l'ancien blog aful.unblog.fr.<br><a href="/mentions-legales/">Mentions légales</a></p>
+  </footer>
+  {% if scripts %}{% for s in scripts %}<script src="{{ s }}" defer></script>{% endfor %}{% endif %}
+</body>
+</html>
