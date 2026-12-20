@@ -4,6 +4,7 @@
   "description": "Site de l'AFUL La Résidence de la Prairie (Chevannes)",
   "scripts": {
     "build": "eleventy",
+    "ranger": "node scripts/ranger-fichiers.mjs",
     "site": "eleventy --serve --port=8080",
     "admin": "decap-server"
   },

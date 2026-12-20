@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # pour enregistrer le rangement des fichiers ajoutés
   pages: write
   id-token: write
 
@@ -26,6 +26,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Ranger les PDF ajoutés depuis l'admin
+        run: node scripts/ranger-fichiers.mjs
+      - name: Enregistrer le rangement dans le dépôt
+        run: |
+          if [ -n "$(git status --porcelain src)" ]; then
+            git config user.name "AFUL Résidence de la Prairie"
+            git config user.email "site@aful-prairie.invalid"
+            git add -A src
+            git commit -m "Rangement des fichiers ajoutés par année"
+            # Si une autre modification est arrivée entre-temps, le rangement sera refait à la publication suivante
+            git push || echo "::warning::Rangement non enregistré (dépôt modifié entre-temps), il sera refait à la prochaine publication."
+          fi
       - run: npm run build
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
