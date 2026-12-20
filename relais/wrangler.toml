@@ -7,7 +7,7 @@ workers_dev = true
 # Pages autorisées à recevoir le jeton de connexion (séparées par des virgules)
 ALLOWED_ORIGINS = "https://aful-prairie.github.io"
 # Identifiant public de l'application GitHub (OAuth App de l'organisation aful-prairie)
-GITHUB_CLIENT_ID = "A-RENSEIGNER"
+GITHUB_CLIENT_ID = "Ov23limvDxGvrzYL76Cl"
 
 # Secret à définir hors du code :
 #   npx wrangler secret put GITHUB_CLIENT_SECRET
