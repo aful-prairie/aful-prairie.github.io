@@ -17,7 +17,7 @@ backend:
   name: github
   repo: aful-prairie/aful-prairie.github.io
   branch: main
-  base_url: https://RELAIS-A-INSTALLER.workers.dev
+  base_url: https://aful-admin-relais.aful-prairie.workers.dev
   auth_endpoint: auth
   commit_messages:
     create: "Ajout : {{slug}}"
