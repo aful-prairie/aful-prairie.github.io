@@ -16,6 +16,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
   eleventyConfig.ignores.add("src/admin/**");
+  // Change à chaque construction du site (sert à contourner le cache des réglages de l'admin)
+  eleventyConfig.addGlobalData("versionSite", Date.now().toString(36));
 
   // Tous les documents, du plus récent au plus ancien
   eleventyConfig.addCollection("documents", (api) =>

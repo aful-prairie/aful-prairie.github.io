@@ -1,9 +1,16 @@
+---
+permalink: /admin/index.html
+eleventyExcludeFromCollections: true
+---
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <!-- Adresse des réglages avec un numéro de version propre à chaque publication du site :
+       le navigateur ne peut pas réutiliser une ancienne copie gardée en cache. -->
+  <link href="/admin/config.yml?v={{ versionSite }}" type="text/yaml" rel="cms-config-url">
   <title>Administration – AFUL Résidence de la Prairie</title>
 </head>
 <body>
