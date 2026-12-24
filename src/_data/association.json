@@ -9,9 +9,9 @@
   "bureau": [
     {
       "role": "Président",
-      "nom": "Joël Thomas",
+      "nom": "Joël THOMAS",
       "adresse": "14 rue de la Croix de Sens",
-      "telephone": "01 64 98 05 11"
+      "telephone": "06 71 36 95 34 "
     },
     {
       "role": "Secrétaire",
@@ -20,5 +20,5 @@
       "telephone": "06 82 68 19 76"
     }
   ],
-  "email": "blaumaille@orange.fr"
+  "email": "joel.thomas2@sfr.fr"
 }
