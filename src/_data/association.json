@@ -1,10 +1,11 @@
 {
   "nom": "AFUL La Résidence de la Prairie",
-  "nom_long": "Association foncière urbaine libre de la Résidence de la Prairie",
+  "nom_long": "Association Foncière Urbaine Libre de la Résidence de la Prairie",
   "commune": "Chevannes (Essonne)",
-  "siege": "",
+  "siege": "14 rue de la Croix de Sens 91750 CHEVANNES",
+  "directeur_publication": "",
   "presentation": "L'AFUL réunit les propriétaires du lotissement de la Résidence de la Prairie, rue de la Prairie et rue de la Croix de Sens. Elle veille au respect du cahier des charges, suit les demandes de travaux et organise chaque année l'assemblée générale de début septembre.",
-  "bureau_annee": "2009",
+  "bureau_annee": "2005",
   "bureau": [
     {
       "role": "Président",
@@ -14,11 +15,10 @@
     },
     {
       "role": "Secrétaire",
-      "nom": "Sébastien Poisson",
-      "adresse": "30 rue de la Prairie",
-      "telephone": "01 64 99 63 44"
+      "nom": "LAUMAILLE Bruno",
+      "adresse": "2 Rue de la Prairie",
+      "telephone": "06 82 68 19 76"
     }
   ],
-  "email": "",
-  "directeur_publication": ""
+  "email": "blaumaille@orange.fr"
 }
